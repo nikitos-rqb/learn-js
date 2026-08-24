@@ -630,4 +630,10 @@ function getPriceInfo(prices) {
 
 console.log(getPriceInfo(prices));
 
+
+let four = three.every(function(product) {
+        return product.price > 0
+    })
+    let five = two.includes("Мышь");
 */
+
