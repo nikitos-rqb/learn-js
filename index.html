@@ -1,3 +1,4 @@
+<!--
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -28,6 +29,81 @@
         button.addEventListener("click", function() {
             console.log("Товар: " + productName.textContent + " | " + "Цена: " + price.textContent);
         })
+    </script>
+</body>
+
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DOM обучение</title>
+
+    <style>
+        .product {
+    border: 1px solid gray;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.selected {
+    border: 2px solid green;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="product">
+    <h2 class="product-name">Ноутбук</h2>
+    <p class="price">1200</p>
+    <p class="status">Не выбран</p>
+    <button class="button">Выбрать</button>
+</div>
+
+<div class="product">
+    <h2 class="product-name">Смартфон</h2>
+    <p class="price">800</p>
+    <p class="status">Не выбран</p>
+    <button class="button">Выбрать</button>
+</div>
+
+<div class="product">
+    <h2 class="product-name">Наушники</h2>
+    <p class="price">150</p>
+    <p class="status">Не выбран</p>
+    <button class="button">Выбрать</button>
+</div>
+
+    <script>
+        
+        let products = document.querySelectorAll(".product");
+        let productNames = document.querySelectorAll(".product-name");
+        let statuses = document.querySelectorAll(".status");
+        let buttons = document.querySelectorAll(".button");
+
+        let product = document.querySelector(".product");
+        let productName = document.querySelector(".product-name");
+        let status = document.querySelector(".status");
+        let button = document.querySelector(".button");
+        
+        
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener("click", function() {
+                products[i].classList.toggle("selected");
+                if (products[i].classList.contains("selected")) {
+                    statuses[i].textContent = "Выбран";
+                    buttons[i].textContent = "Отменить выбор";
+                } else {
+                    statuses[i].textContent = "Не выбран";
+                    buttons[i].textContent = "Выбрать";
+                }
+                console.log(products[i].textContent);
+            })
+        }
     </script>
 </body>
 
